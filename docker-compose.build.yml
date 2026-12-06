@@ -1,0 +1,18 @@
+services:
+  build:
+    image: eclipse-temurin:21-jdk
+    working_dir: /app
+
+    volumes:
+      - ./:/app
+
+    command:
+      - sh
+      - -ec
+      - |
+        echo "Container de BUILD iniciado"
+        hostname
+        java -version
+        mkdir -p build
+        javac -d build src/*.java
+        echo "Compilacao realizada com sucesso!"

@@ -1,0 +1,19 @@
+services:
+  test:
+    image: eclipse-temurin:21-jdk
+    working_dir: /app
+
+    volumes:
+      - ./build:/app/build:ro
+      - ./tests:/app/tests:ro
+
+    command:
+      - sh
+      - -ec
+      - |
+        echo "Container de TESTES iniciado"
+        hostname
+        mkdir -p /tmp/test-classes
+        javac -cp build -d /tmp/test-classes tests/*.java
+        java -cp build:/tmp/test-classes ConversorTest
+        echo "Execucao dos testes finalizada!"
